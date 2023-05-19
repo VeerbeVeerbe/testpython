@@ -48,10 +48,12 @@ class WeatherWrapper:
 
         temperature_diff = int(temperature_diff)
 
-        return f'Weather in {city1} is {status} than in {city2} by {temperature_diff} degrees'
+        return f'Weather in {city1} is {status} than in {city2} ' \
+            f'by {temperature_diff} degrees'
 
     def get_tomorrow_diff(self, city: str) -> str:
-        diff: float = self.get_tomorrow_temperature(city) - self.get_temperature(city)
+        diff: float = self.get_tomorrow_temperature(
+            city) - self.get_temperature(city)
 
         if diff > 3:
             response = 'much warmer'
@@ -64,5 +66,4 @@ class WeatherWrapper:
         else:
             response = 'the same'
 
-        return f'The weather in {city} tomorrow will be {response} than today' 
-
+        return f'The weather in {city} tomorrow will be {response} than today'

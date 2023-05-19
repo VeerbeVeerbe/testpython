@@ -20,9 +20,9 @@ class SizeTree(Tree):
             name=filename,
             is_dir=is_dir,
             children=[],
-            size=file_size
+            size=file_size,
         )
-    
+
     def update_filenode(self, file_node: FileSizeNode) -> FileSizeNode:
         overall_size = 0
         for child in file_node.children:

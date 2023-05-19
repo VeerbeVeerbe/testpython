@@ -1,5 +1,5 @@
-def add(x: int, y: int) -> int:
-    return x + y
+def add(first: int, second: int) -> int:
+    return first + second
 
 
 def is_leap(year: int) -> bool:

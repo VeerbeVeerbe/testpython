@@ -10,8 +10,6 @@ class Tree:
         if not os.path.exists(current_path):
             raise AttributeError('Path not exist')
 
-        filename = os.path.basename(current_path)
-        
         if not os.path.isdir(current_path):
             if not dirs_only:
                 return self.construct_filenode(
@@ -28,7 +26,7 @@ class Tree:
             current_path,
             is_dir=True
         )
-        
+
         for child_filename in sorted(os.listdir(current_path)):
             child_path = os.path.join(current_path, child_filename)
 
@@ -65,5 +63,6 @@ class Tree:
             shutil.rmtree(current_path)
 
         for child in node.children:
-            self.filter_empty_nodes(child, os.path.join(current_path, child.name))
-
+            self.filter_empty_nodes(
+                child, os.path.join(current_path, child.name)
+            )
