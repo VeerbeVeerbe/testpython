@@ -6,7 +6,10 @@ if __name__ == '__main__':
     print(is_leap(2021))
 
     print(Tree().get('./', dirs_only=False))
-    token = '<your token>'
+    token = '<your API key>'
 
     wrapper = WeatherWrapper(token)
     print(wrapper.get_temperature('London'))
+    print(wrapper.get_tomorrow_temperature('London'))
+    print(wrapper.get_diff_string('London', 'Moscow'))
+

@@ -1,22 +1,36 @@
 import requests
 
-BASE_URL = "http://api.openweathermap.org/data/2.5/weather"
-FORECAST_URL = "http://api.openweathermap.org/data/2.5/forecast"
+BASE_URL = "http://dataservice.accuweather.com/currentconditions/v1/"
+FORECAST_URL = "http://dataservice.accuweather.com/forecasts/v1/daily/5day/"
+LOCATION_URL = "http://dataservice.accuweather.com/locations/v1/cities/search"
 
 
 class WeatherWrapper:
     def __init__(self, api_key: str):
         self.api_key = api_key
+        self.location_cache = {}
 
     def get(self, city: str, url: str):
         return requests.get(
             url,
             params={
                 'q': city,
-                'appid': self.api_key,
-                'units': 'metric'
+                'apikey': self.api_key,
+                'metric': True,
+                'language': 'en-us',
             }
         )
+
+    def get_location_key(self, city: str):
+        if city in self.location_cache:
+            return self.location_cache[city]
+
+        response = self.get_response_city(city, LOCATION_URL)
+
+        if len(response) < 1:
+            raise ValueError(f'City {city} not found')
+        
+        return response[0]['Key']
 
     def get_response_city(self, city: str, url: str):
         response = self.get(city, url)
@@ -26,12 +40,14 @@ class WeatherWrapper:
         return response.json()
 
     def get_temperature(self, city: str) -> float:
-        response = self.get_response_city(city, BASE_URL)
-        return response['main']['temp']
+        location_key = self.get_location_key(city)
+        response = self.get_response_city(city, BASE_URL + location_key)
+        return response[0]["Temperature"]["Metric"]["Value"]
 
     def get_tomorrow_temperature(self, city: str) -> float:
-        response = self.get_response_city(city, FORECAST_URL)
-        return response['list'][7]['main']['temp']
+        location_key = self.get_location_key(city)
+        response = self.get_response_city(city, FORECAST_URL + location_key)
+        return response["DailyForecasts"][1]["Temperature"]["Maximum"]["Value"]
 
     def find_diff_two_cities(self, city1: str, city2: str) -> float:
         return self.get_temperature(city1) - self.get_temperature(city2)
